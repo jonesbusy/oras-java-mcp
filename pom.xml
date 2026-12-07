@@ -54,9 +54,9 @@
     <!-- quarkus-mcp-server 2.1.x and quarkus-oras 0.8.x are both built against this Quarkus line. -->
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
-    <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+    <quarkus.platform.version>3.40.2</quarkus.platform.version>
     <quarkus-mcp-server.version>2.1.0</quarkus-mcp-server.version>
-    <quarkus-oras.version>0.8.3</quarkus-oras.version>
+    <quarkus-oras.version>0.8.4</quarkus-oras.version>
     <oras-java-sdk.version>0.9.5</oras-java-sdk.version>
     <testcontainers.version>2.0.5</testcontainers.version>
     <assertj.version>3.27.7</assertj.version>

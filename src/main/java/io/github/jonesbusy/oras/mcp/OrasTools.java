@@ -1,7 +1,5 @@
 package io.github.jonesbusy.oras.mcp;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.Tool.Annotations;
 import io.quarkiverse.mcp.server.ToolArg;
@@ -31,6 +29,8 @@ import land.oras.Referrers;
 import land.oras.Registry;
 import land.oras.Subject;
 import land.oras.exception.OrasException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Read-only MCP tools over OCI registries. Credentials come from the registry {@code defaults()}
@@ -46,8 +46,6 @@ public class OrasTools {
     private static final String REFERENCE_HELP =
             "OCI reference: [registry/]repository[:tag|@digest], e.g. ghcr.io/oras-project/oras:v1.2.0."
                     + " Unqualified names resolve like docker/podman (docker.io/library/...).";
-
-    private static final TypeReference<Map<String, Object>> JSON_OBJECT = new TypeReference<>() {};
 
     @Inject
     @OrasRegistry("default")
@@ -458,10 +456,13 @@ public class OrasTools {
                 "Blob is not UTF-8 text (probably a compressed layer); only text blobs can be read");
     }
 
+    // Plain Map.class rather than an anonymous TypeReference: Quarkus 4 ArC fails on the latter
+    // because its superclass is not in the Jandex index.
+    @SuppressWarnings("unchecked")
     private Map<String, Object> readJson(String json) {
         try {
-            return mapper.readValue(json, JSON_OBJECT);
-        } catch (IOException e) {
+            return mapper.readValue(json, Map.class);
+        } catch (JacksonException e) {
             throw new ToolCallException("Content is not a JSON object: " + e.getMessage());
         }
     }
@@ -499,7 +500,7 @@ public class OrasTools {
     private Object sniffMediaType(String json) {
         try {
             return mapper.readTree(json).path("mediaType").textValue();
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             return null;
         }
     }

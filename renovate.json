@@ -16,18 +16,6 @@
       "matchManagers": ["maven"],
       "matchPackageNames": ["io.quarkus.platform:**", "io.quarkus:**", "io.quarkiverse.mcp:**", "io.quarkiverse.oras:**"],
       "groupName": "Quarkus stack"
-    },
-    {
-      "description": "quarkus-mcp-server 2.1.x is built on Quarkus 3.x: stay on Quarkus 3 until a release targets Quarkus 4",
-      "matchManagers": ["maven"],
-      "matchPackageNames": ["io.quarkus.platform:**", "io.quarkus:**"],
-      "allowedVersions": "<4"
-    },
-    {
-      "description": "quarkus-oras 0.9+ targets Quarkus 4: stay on 0.8.x while on Quarkus 3",
-      "matchManagers": ["maven"],
-      "matchPackageNames": ["io.quarkiverse.oras:**"],
-      "allowedVersions": "<0.9"
     }
   ],
   "customManagers": [

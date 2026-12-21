@@ -58,10 +58,11 @@ mvn verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=McpServ
 
 ## Dependencies
 
-- Versions are coupled. The Quarkus platform version must match what `quarkus-mcp-server` and `quarkus-oras` are built against: currently Quarkus 3.40.x, mcp-server 2.1.x and quarkus-oras 0.8.x. quarkus-oras 0.9+ targets Quarkus 4, so upgrade all three together.
+- Versions are coupled. The Quarkus platform version must match what `quarkus-mcp-server` and `quarkus-oras` are built against: currently Quarkus 4.0.x, mcp-server 3.0.x (beta) and quarkus-oras 0.9.x. Upgrade all three together.
+- Quarkus 4 ships Jackson 3: `ObjectMapper` and `JacksonException` are in `tools.jackson.*`, and parse failures are unchecked. Jackson annotations stay in `com.fasterxml.jackson.annotation`. Don't use an anonymous `TypeReference` subclass: Quarkus 4 ArC fails on it.
 - `oras-java-sdk` is managed explicitly in `dependencyManagement` so it can move ahead of quarkus-oras.
 - The run time is Java 21 (`maven.compiler.release`), so jbang users don't need the newest JDK. Don't use Java 22+ APIs.
-- Renovate (`renovate.json`) updates Maven, GitHub Actions (pinned by digest), pre-commit hooks, the Testcontainers image and jbang in `.sdkmanrc`, weekly. It keeps Quarkus below 4 and quarkus-oras below 0.9 and groups the Quarkus stack into one PR. Lift those limits together when quarkus-mcp-server ships a Quarkus 4 release.
+- Renovate (`renovate.json`) updates Maven, GitHub Actions (pinned by digest), pre-commit hooks, the Testcontainers image and jbang in `.sdkmanrc`, weekly. It groups the Quarkus stack (platform, mcp-server, quarkus-oras) into one PR.
 
 ## CI and release
 

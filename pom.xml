@@ -51,12 +51,12 @@
     <!-- Run time: Java 21, so jbang users are not forced onto the latest JDK. -->
     <maven.compiler.release>21</maven.compiler.release>
 
-    <!-- quarkus-mcp-server 2.1.x and quarkus-oras 0.8.x are both built against this Quarkus line. -->
+    <!-- quarkus-mcp-server 3.x and quarkus-oras 0.9.x are both built against this Quarkus line. -->
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
-    <quarkus.platform.version>3.40.2.1</quarkus.platform.version>
-    <quarkus-mcp-server.version>2.1.1</quarkus-mcp-server.version>
-    <quarkus-oras.version>0.8.5</quarkus-oras.version>
+    <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
+    <quarkus-mcp-server.version>3.0.0.Beta1</quarkus-mcp-server.version>
+    <quarkus-oras.version>0.9.2</quarkus-oras.version>
     <oras-java-sdk.version>0.10.0</oras-java-sdk.version>
     <testcontainers.version>2.0.5</testcontainers.version>
     <assertj.version>3.27.7</assertj.version>
